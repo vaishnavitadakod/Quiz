@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro - Competition App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏆 QuizMaster Pro</div>
+            <div class="subtitle">Test Your Knowledge & Compete!</div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <h2>Welcome to the Ultimate Quiz Challenge!</h2>
+            <p>Test your knowledge across various topics and compete for the highest score!</p>
+            
+            <div class="difficulty-selector">
+                <h3>Select Difficulty:</h3>
+                <button class="btn difficulty-btn selected" data-difficulty="easy">Easy (30s per question)</button>
+                <button class="btn difficulty-btn" data-difficulty="medium">Medium (20s per question)</button>
+                <button class="btn difficulty-btn" data-difficulty="hard">Hard (15s per question)</button>
+            </div>
+            
+            <button class="btn" onclick="startQuiz()">🚀 Start Quiz</button>
+            <button class="btn" onclick="showLeaderboard()">🏅 Leaderboard</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="timer" id="timer">Time: 30s</div>
+            
+            <div class="question-container">
+                <div class="question" id="question-text"></div>
+                <div class="options" id="options-container"></div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <span>Question <span id="current-question">1</span> of <span id="total-questions">10</span></span>
+                <span style="float: right;">Score: <span id="current-score">0</span></span>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h2>🎉 Quiz Complete!</h2>
+            
+            <div class="score-display">
+                Final Score: <span id="final-score">0</span>/<span id="max-score">0</span>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="correct-answers">0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="accuracy">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="time-taken">0s</div>
+                    <div class="stat-label">Time Taken</div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="restartQuiz()">🔄 Play Again</button>
+            <button class="btn" onclick="showLeaderboard()">🏅 View Leaderboard</button>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <h2>🏆 Leaderboard</h2>
+            <div id="leaderboard-list"></div>
+            <button class="btn" onclick="showWelcome()">← Back to Home</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
